@@ -1,0 +1,93 @@
+:root {
+  --navy: #01406D;
+  --turquoise: #01B4BA;
+  --icemint: #F5FEFE;
+  --orange: #FF7A0F;
+}
+
+body {
+  background-color: var(--icemint);
+  color: var(--navy);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 3D White Circle Icon Badge */
+.white-3d-badge {
+  background: linear-gradient(145deg, #ffffff 0%, #eef7f8 100%);
+  box-shadow:
+    6px 8px 18px rgba(1, 64, 109, 0.14),
+    -3px -3px 8px rgba(255, 255, 255, 0.95),
+    inset 0 1px 1px rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(1, 64, 109, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.group:hover .white-3d-badge,
+.white-3d-badge:hover {
+  transform: translateY(-2px);
+  border-color: var(--turquoise);
+  box-shadow:
+    8px 12px 22px rgba(1, 180, 186, 0.2),
+    -3px -3px 8px rgba(255, 255, 255, 1);
+}
+
+.white-3d-badge.is-active {
+  background: linear-gradient(145deg, #ffffff 0%, #e0fafb 100%);
+  border: 2px solid var(--turquoise);
+  box-shadow: 0 8px 18px rgba(1, 180, 186, 0.24);
+}
+
+.thin-line-icon {
+  stroke: var(--navy);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+/* Progressive Scroll Reveal */
+.js-scroll-ready .reveal-item {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.js-scroll-ready .reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hide scrollbar for mobile horizontal filter pills */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Mobile safe area padding */
+.pb-safe-mobile {
+  padding-bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
+}
+@media (min-width: 1024px) {
+  .pb-safe-mobile {
+    padding-bottom: 2.5rem;
+  }
+}
+
+.mobile-bottom-nav {
+  padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+/* Floating WhatsApp Edge Widget positioning */
+.wa-edge-wrapper {
+  bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+}
+@media (min-width: 1024px) {
+  .wa-edge-wrapper {
+    bottom: 1.5rem;
+  }
+}
