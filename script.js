@@ -6,6 +6,7 @@
      ========================================================================= */
   const STORE_DATA = Object.freeze({
     whatsappNumber: '6283896790781',
+    shopeeUrl: 'https://s.shopee.co.id/8AY3bfyCP0',
     categories: Object.freeze([
       { id: 'semua', label: 'Semua Item' },
       { id: 'kresek', label: 'Kantong Kresek' },
@@ -396,12 +397,17 @@
     const titleEl = document.getElementById('detailModalTitle');
     const subtitleEl = document.getElementById('detailModalSubtitle');
     const specsList = document.getElementById('detailModalSpecs');
+    const shopeeBtn = document.getElementById('detailModalShopeeBtn');
     if (!backdrop || !specsList) return;
 
     badgeEl.textContent = item.badge;
     titleEl.textContent = item.title;
     subtitleEl.textContent = item.subtitle;
     clearElement(specsList);
+
+    if (shopeeBtn) {
+      shopeeBtn.classList.toggle('hidden', item.category === 'agen');
+    }
 
     item.specs.forEach((spec) => {
       const li = document.createElement('li');
